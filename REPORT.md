@@ -106,3 +106,52 @@ Some examples:
 - **Fire riser room clearance:** four RFIs from Sentinel Fire Protection in three weeks (RFI-104, 110, 118, 124). The last one is still open.
 
 A matching subject alone doesn't prove a duplicate. Some of these may be follow-ups asked after an earlier answer didn't settle the issue.
+
+## 4. My question (Step 5): which RFIs should we chase at this week's OAC meeting?
+
+**Question:** I want a list of past-due RFIs, oldest first, in Excel, that I can hand out at the weekly Owner-Architect-Contractor (OAC) meeting.
+
+**Why it matters:** an unanswered RFI can stop work in the field. A short printed list gets the meeting to the point quickly:
+
+- which RFIs are late
+- who owes the answer (the "ball in court")
+- how long each one has been waiting
+
+**Output:** [`outputs/OAC_past_due_RFIs.xlsx`](outputs/OAC_past_due_RFIs.xlsx), made by `oac_past_due_list.py`. It has three tabs:
+
+| Tab | What it shows |
+|---|---|
+| Past Due | 13 RFIs, most days past due first. Rows 90+ days late are shaded. There's a blank Action / Notes column for the meeting. Prints landscape on one page width. |
+| By Responsible Party | Past-due count, oldest, and average days past due for each party |
+| Not Yet Due | The 4 open RFIs that aren't late yet, as a watch list |
+
+Same rules as above: as of October 30, 2026, calendar days, Void excluded. "Past due" means Open with a required date before October 30.
+
+**Answer**
+
+| Ball in court | Past-due RFIs | Oldest (days past due) | Average days past due |
+|---|---|---|---|
+| MEP Engineer | 12 | 211 | 118.6 |
+| Architect | 1 | 1 | 1.0 |
+
+How late they are:
+
+| How late | RFIs |
+|---|---|
+| 90+ days | 9 |
+| 30–89 days | 1 |
+| Under 30 days | 3 |
+
+- **The MEP Engineer owes 12 of the 13 past-due answers**, and 9 of them are over 90 days late.
+- The oldest is **RFI-079, Light fixture type missing in Room 213**, at 211 days past due.
+- Several open RFIs are mechanical rooftop and access items: RTU curbs, smoke dampers, VAV access, condensate drains, and exhaust fans. These can hold up ceiling close-in and rooftop work.
+- **Recommendation:** put the MEP Engineer's 9 oldest RFIs at the top of the OAC agenda. Ask for answer dates and record them in the Action / Notes column.
+- **Watch list:** the 4 RFIs not yet due are also with the MEP Engineer. RFI-245 is due on the export date itself, October 30.
+
+**How to check it in Excel:** open `rfi_log.csv` and type the formula below into an empty cell. It counts Open RFIs whose required date is before October 30, 2026, and should return **13**, the number of rows on the Past Due tab.
+
+```
+=COUNTIFS(J:J,"Open",H:H,"<"&DATE(2026,10,30))
+```
+
+To check one row: RFI-079 was required on April 2, 2026. Typing `=DATE(2026,10,30)-DATE(2026,4,2)` gives **211**, which matches its Days past due.
